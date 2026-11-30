@@ -17,6 +17,8 @@ Ask through the `ask_user_question` tool, never as prose. A grilling round is a 
 - **mise** (`~/.config/mise/mise.toml`) owns global tools: add one with `mise use -g`, never a brew or npm global install.
 - **chezmoi** (`~/.local/share/chezmoi`) owns dotfiles and is their source of truth: edit it, then `chezmoi apply` (`just` wraps the usual commands).
 - The network is proxied and always reachable, so a failed fetch is a real failure — retry once, then report it.
+- **Confounded probes invent bugs.** Before reporting a provider or platform as broken, pin the measurement's inputs and read them back (which client, which source address, which version): on 2026-11-29 an unpinned dual-stack probe blamed a Cloudflare PoP that was working, twice. Pin first, then conclude.
+- **Docs sites: fetch `readable`.** A JS-heavy page in `raw` mode is tens of thousands of characters of boilerplate, and a page already fetched is still in the session's stored content — `get_search_content` with `findText` answers most follow-up questions without a second fetch.
 
 ## Concurrent sessions
 
