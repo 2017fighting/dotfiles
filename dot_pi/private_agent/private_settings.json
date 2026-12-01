@@ -53,7 +53,8 @@
     "mermaid": "final"
   },
   "terminal": {
-    "showTerminalProgress": true
+    "showTerminalProgress": true,
+    "clearOnShrink": false
   },
   "tokenSpeed": {
     "display": "full",
@@ -98,5 +99,14 @@
   },
   "enabledModels": [
     "magpie/group/default"
-  ]
+  ],
+  "enableSkillCommands": true,
+  "showHardwareCursor": false,
+  "steeringMode": "one-at-a-time",
+  "cacheWarming": "idle",
+  "collapseChangelog": true,
+  "warnings": {
+    "anthropicExtraUsage": true
+  },
+  "fullscreenWheelScrollLines": "auto"
 }
