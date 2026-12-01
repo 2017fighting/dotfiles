@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "daemon": {
+    "listen": "127.0.0.1:6767",
+    "mcp": {
+      "injectIntoAgents": true
+    },
+    "agentProfiles": [
+      {
+        "id": "agent_profile_mx4301z3_1y8inwes0yq",
+        "name": "default",
+        "provider": "pi",
+        "model": "magpie/group/default",
+        "thinkingOptionId": "medium"
+      }
+    ],
+    "cors": {
+      "allowedOrigins": [
+        "https://app.paseo.sh"
+      ]
+    },
+    "relay": {
+      "enabled": true,
+      "endpoint": "relay.raenzo.com:443",
+      "publicEndpoint": "relay.raenzo.com:443",
+      "useTls": true,
+      "publicUseTls": true
+    }
+  },
+  "app": {
+    "baseUrl": "https://app.paseo.sh"
+  },
+  "agents": {
+    "providers": {
+      "claude": {
+        "enabled": false
+      },
+      "codex": {
+        "enabled": false
+      },
+      "copilot": {
+        "enabled": false
+      },
+      "opencode": {
+        "enabled": false
+      },
+      "muse": {
+        "enabled": false
+      }
+    }
+  },
+  "features": {
+    "dictation": {
+      "enabled": false
+    },
+    "voiceMode": {
+      "enabled": false,
+      "tts": {
+        "provider": "local",
+        "model": "kokoro-int8-multi-lang-v1_1"
+      }
+    }
+  }
+}
