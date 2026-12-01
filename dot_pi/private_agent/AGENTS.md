@@ -2,11 +2,13 @@
 
 ## Asking the user
 
-Ask through the `ask_user_question` tool, never as prose. A grilling round is a single call: one numbered question per open decision, your recommended answer as the first option, at most four questions, then wait for the answers before the next round.
+Ask through the `ask_user_question` tool, never as prose — this holds inside a skill too: when a skill prescribes its own question format, the tool wins and the skill's format is its fallback for harnesses without one. One question per open decision: the options are candidate answers, your recommended one first and suffixed `(Recommended)`; a question that is not multiple-choice still goes through the tool, with plausible starting answers as the options and the free-text row carrying the rest. Ask the whole round, then wait for the answers before the next one.
+
+The tool takes at most four questions per call. A larger round continues in consecutive calls — numbering running on (5, 6, 7…), one wait at the end — rather than being trimmed to fit or split into two rounds.
 
 ## Skills
 
-`~/.agents/skills/` holds the mattpocock skill set. When it is unclear which one fits, read `~/.agents/skills/ask-matt/SKILL.md` — it maps situations to skills (grill → spec → tickets → implement, closed by retro). Read a skill's `SKILL.md` before acting on it or describing what it does.
+`~/.agents/skills/` holds the mattpocock skill set. When it is unclear which one fits, read `~/.agents/skills/mattpocock-engineering/ask-matt/SKILL.md` — it maps situations to skills (grill → spec → tickets → implement, closed by retro). Read a skill's `SKILL.md` before acting on it or describing what it does. Those files are upstream externals that chezmoi hash-tracks, so a local deviation never edits a `SKILL.md` (the edit breaks every later `chezmoi apply`); harness-level rules live here and in the tool configs under `~/.config/rpiv-*/config.json`.
 
 ## Searching
 

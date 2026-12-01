@@ -94,3 +94,17 @@ The global skills chezmoi deploys for pi: everything the wrapper externals under
 by a skill manager — is a leftover to delete, not a skill to keep. Asserted by
 `just doctor`.
 _Avoid_: installed skills, cheatsheet (the shell is a different subsystem), skill list
+
+## tool guidance (`~/.config/rpiv-*/config.json`)
+
+A pi extension's own prompt text, configured per package and deployed by this repo
+(`dot_config/rpiv-ask-user-question/config.json`). It is where instruction that a
+third-party `SKILL.md` would otherwise drown out belongs — `ask_user_question`'s
+guidelines carry "a grilling round larger than 4 questions continues in consecutive
+calls", which is what keeps the tool and the skill from contradicting each other. The
+file is silent when wrong: a malformed value drops to the built-in default, so
+`just doctor` re-asserts the rule. Never a `SKILL.md` edit — those files are externals
+chezmoi hash-tracks, and an edit trips `has changed since chezmoi last wrote it?` on
+every later apply.
+_Avoid_: skill patch (implies editing upstream content), plugin config (nothing to do
+with the paseo plugin system)

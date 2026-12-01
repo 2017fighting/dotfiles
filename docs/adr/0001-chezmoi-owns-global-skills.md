@@ -31,3 +31,11 @@ source file lives outside this repo's control.
 - Adding a skill means editing this repo, not running a CLI. `just doctor` derives
   its expectations from the externals file, so it fails loudly on a stray or missing
   wrapper directory.
+- **A local deviation never edits a `SKILL.md`.** chezmoi records an entry-state hash for
+  every external file it writes, so patching one after apply makes every later
+  `chezmoi apply` stop at "has changed since chezmoi last wrote it?" (non-interactively:
+  an error). Instruction that has to beat a skill's own wording therefore lands where no
+  external owns the file: the global `AGENTS.md`, and the tool's own prompt through
+  `~/.config/rpiv-*/config.json` — `dot_config/rpiv-ask-user-question/config.json`
+  replaces the `ask_user_question` guidelines so a round larger than the tool's
+  4-question cap stays legal, and `just doctor` asserts it still parses and carries it.

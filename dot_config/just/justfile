@@ -188,6 +188,22 @@ doctor:
 	  fail "skills: browser-skill missing (chezmoi apply; needs bsk on PATH)"
 	fi
 
+	hdr "agent tool guidance"
+	# ask_user_question reads ~/.config/rpiv-ask-user-question/config.json and SILENTLY
+	# falls back to its built-in guidelines when the JSON is malformed or a field is
+	# dropped — which would quietly lose the batched-round rule that makes a grilling
+	# round (larger than the tool's 4-question cap) legal. Assert it parses and carries it.
+	AUQ_CFG="$HOME/.config/rpiv-ask-user-question/config.json"
+	if [ ! -f "$AUQ_CFG" ]; then
+	  fail "guidance: $AUQ_CFG missing (chezmoi apply)"
+	elif ! jq -e '.guidance.promptGuidelines | type == "array" and length > 0' "$AUQ_CFG" >/dev/null 2>&1; then
+	  fail "guidance: ask_user_question config is malformed — the extension falls back to its defaults"
+	elif jq -e '[.guidance.promptGuidelines[] | select(test("consecutive calls"))] | length > 0' "$AUQ_CFG" >/dev/null 2>&1; then
+	  pass "guidance: ask_user_question batched rounds"
+	else
+	  fail "guidance: ask_user_question guidelines lost the consecutive-calls rule"
+	fi
+
 	hdr "environment intake"
 	# Every env.d entry in source (plain + encrypted) must exist on target, and
 	# the glob loop must actually run in the login-shell shape launchd/systemd
