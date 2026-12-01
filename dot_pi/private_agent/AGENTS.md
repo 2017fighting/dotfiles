@@ -2,21 +2,24 @@
 
 ## Asking the user
 
-Ask through the `ask_user_question` tool, never as prose — this holds inside a skill too: when a skill prescribes its own question format, the tool wins and the skill's format is its fallback for harnesses without one. One question per open decision: the options are candidate answers, your recommended one first and suffixed `(Recommended)`; a question that is not multiple-choice still goes through the tool, with plausible starting answers as the options and the free-text row carrying the rest. Ask the whole round, then wait for the answers before the next one. Run `memory_search` first, so every question you ask is one they have not already answered.
+The tool's own prompt guidance (`~/.config/rpiv-ask-user-question/config.json`) already fixes option shape, the four-per-call cap, `(Recommended)` placement and continuation numbering — restate none of it here.
 
-The tool takes at most four questions per call. A larger round continues in consecutive calls — numbering running on (5, 6, 7…), one wait at the end — rather than being trimmed to fit or split into two rounds.
+- One question per open decision: the options are the candidate answers, the recommended one first. A decision that is not multiple-choice still goes through the tool, with plausible starting answers as options and the free-text row carrying the rest.
+- `memory_context`, then `memory_search`, before the round: every question should be one they have not already answered.
 
 ## MCP
 
-MCP tools reach you only through codemode: `tools.mcp__magpie_hub__<ns>__<tool>`.
+MCP tools reach you only through codemode: `tools.mcp__magpie_hub__<ns>__<tool>`, across three namespaces.
 
-- **memory** — `memory_search` opens a task in a project; `memory_save` fires when the user says "remember this" or states a preference or rule; `memory_forget` fires when they correct one. Save into `global` scope: this client reports no project and no agent here.
-- **documentation** — `context7` for a library's or framework's API, `resolve_library_id` first; `web_search` for news, releases, prices, anything after training.
-- **pages** — `web_fetch` returns a page as Markdown in parts: read on from `offset` (`max_chars` up to 100000), and answer follow-ups from the text already fetched.
+- **`magpie_memory`** — `memory_context` reports the project and agent this client is scoped to; it is the lookup, so run it instead of trusting a note. `memory_search` opens a task in a project; `memory_save` fires when the user says "remember this" or states a preference or rule; `memory_forget` fires when they correct one. Save into `global` unless `memory_context` names a project.
+- **`context7`** — `resolve_library_id` first, then `query_docs`, for a library's or framework's API.
+- **`magpie_web_search`** — `web_search` for news, releases, prices, anything after training; `web_fetch` returns a page as Markdown in parts, so read on from `offset` (`max_chars` up to 100000) and answer follow-ups from the text already fetched.
 
 ## Skills
 
-`~/.agents/skills/` holds the mattpocock skill set. When it is unclear which one fits, read `~/.agents/skills/mattpocock-engineering/ask-matt/SKILL.md` — it maps situations to skills (grill → spec → tickets → implement, closed by retro). Read a skill's `SKILL.md` before acting on it or describing what it does. Those files are upstream externals that chezmoi hash-tracks, so a local deviation never edits a `SKILL.md` (the edit breaks every later `chezmoi apply`); harness-level rules live here and in the tool configs under `~/.config/rpiv-*/config.json`.
+`~/.agents/skills/` holds the vendored skill sets, one wrapper directory per upstream repo (mattpocock engineering and productivity, paseo, GoogleChrome web guidance, and others), and `~/.pi/agent/skills/` the two shipped with this harness (`impeccable`, `browser-skill`). When it is unclear which one fits, read `~/.agents/skills/mattpocock-engineering/ask-matt/SKILL.md` — it maps situations to skills (grill → spec → tickets → implement, closed by retro). Read a skill's `SKILL.md` before acting on it or describing what it does.
+
+Those vendored files are upstream archives: `.chezmoiexternals/skills.yaml` re-downloads each repo (`refreshPeriod: 168h`, forced by `just skills`) and overwrites what is on disk, so a local deviation never edits a `SKILL.md`. Harness-level rules live here instead — and editing this file means editing its source, `~/.local/share/chezmoi/dot_pi/private_agent/AGENTS.md`, then `chezmoi apply ~/.pi/agent/AGENTS.md`; an edit to the live copy is reverted by the next apply.
 
 ## Searching
 
@@ -25,10 +28,16 @@ MCP tools reach you only through codemode: `tools.mcp__magpie_hub__<ns>__<tool>`
 ## Environment
 
 - **mise** (`~/.config/mise/mise.toml`) owns global tools: add one with `mise use -g`, never a brew or npm global install.
-- **chezmoi** (`~/.local/share/chezmoi`) owns dotfiles and is their source of truth: edit it, then `chezmoi apply` (`just` wraps the usual commands).
+- **chezmoi** (`~/.local/share/chezmoi`) owns dotfiles and is their source of truth: edit it, then `just -f ~/.config/just/justfile apply`. Bare `just` finds no justfile outside that directory; `apply`, `diff`, `re-add`, `skills` and `doctor` are the recipes.
 - The network is proxied and always reachable, so a failed fetch is a real failure — retry once, then report it.
 - **Confounded probes invent bugs.** Before reporting a provider or platform as broken, pin the measurement's inputs and read them back (which client, which source address, which version): on 2026-11-29 an unpinned dual-stack probe blamed a Cloudflare PoP that was working, twice. Pin first, then conclude.
 
 ## Concurrent sessions
 
-A git checkout holds ONE branch. When a second session may share a checkout — the user starts another agent, a background job lands, or the repo is already busy — start in a worktree: `cd "$(wt switch --create --no-cd --no-hooks --format json <name> | jq -r .path)"` creates it and enters it (stdout is the JSON; the human-readable line is stderr). Otherwise another session's `git checkout` moves the branch under a commit and it lands somewhere you did not mean; on 2026-11-17 exactly that put a feature commit on `main`.
+A git checkout holds ONE branch. When a second session may share a checkout — the user starts another agent, a background job lands, or the repo is already busy — start in a worktree:
+
+```sh
+cd "$(wt switch --create --no-cd --no-hooks --format json <name> | jq -r .path)"
+```
+
+`stdout` is the JSON and the human-readable line goes to `stderr`. The `worktree-path` template expands `{{ remote_repo }}`, so the repo needs a remote configured. Otherwise another session's `git checkout` moves the branch under a commit and it lands somewhere you did not mean; on 2026-11-17 exactly that put a feature commit on `main`.
