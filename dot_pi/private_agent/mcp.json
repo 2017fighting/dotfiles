@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "homarr": {
+      "url": "https://home.raenzo.com/api/mcp",
+      "headers": {
+        "ApiKey": "${HOMARR_API_KEY}"
+      },
+      "enabled": false
+    },
+    "magpie-hub": {
+      "url": "https://magpie.raenzo.com/mcp/magpie/hub",
+      "headers": {
+        "Authorization": "Bearer ${MAGPIE_GATEWAY_KEY}"
+      }
+    }
+  }
+}

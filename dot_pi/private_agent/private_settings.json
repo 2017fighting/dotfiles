@@ -15,11 +15,7 @@
   "tuiMode": "fullscreen",
   "packages": [
     "npm:@juicesharp/rpiv-ask-user-question",
-    "npm:pi-token-speed",
-    "git:github.com/2017fighting/pi-tokens",
     "npm:pi-git-status-bar",
-    "npm:pi-web-access",
-    "npm:pi-agents",
     {
       "source": "git:github.com/2017fighting/pi-notify",
       "extensions": [
@@ -28,6 +24,21 @@
       "skills": [
         "-skills/configure-notify/SKILL.md",
         "-skills/notify/SKILL.md"
+      ]
+    },
+    {
+      "source": "npm:pi-subagents",
+      "prompts": [
+        "-prompts/council.md",
+        "-prompts/parallel-cleanup.md",
+        "-prompts/gather-context-and-clarify.md",
+        "-prompts/parallel-research.md",
+        "-prompts/parallel-review.md",
+        "-prompts/review-loop.md"
+      ],
+      "skills": [
+        "-skills/council-mode/SKILL.md",
+        "-skills/pi-subagents/SKILL.md"
       ]
     },
     "npm:@x-magpie/pi"
@@ -75,9 +86,10 @@
   "extensionChangelogVersions": {
     "{\"source\":\"git:github.com/2017fighting/pi-tokens\",\"scope\":\"user\"}": "0.2.0",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:pi-bifrost-provider-enriched\",\"scope\":\"user\"}": "0.3.1"
+    "{\"source\":\"npm:pi-bifrost-provider-enriched\",\"scope\":\"user\"}": "0.3.1",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
   },
-  "defaultThinkingLevel": "high",
+  "defaultThinkingLevel": "medium",
   "notices": {
     "cacheMisses": true,
     "cacheWarming": true,
