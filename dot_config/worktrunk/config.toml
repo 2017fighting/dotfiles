@@ -3,15 +3,22 @@
 # conventions, a session could pick either).
 #
 # Layout: ~/wt/<repo>/<branch>. The same for every repo on the machine, and the
-# same one the retired mise task used, so existing worktrees (~/wt/home-ops/main,
-# ~/wt/home-ops/natmap) are already at their template path.
+# same one the retired mise task used, so existing worktrees (~/wt/home-ops/...)
+# are already at their template path.
 #
-# `{{ remote_repo }}`, not `{{ repo }}`: `~/clone/home-ops` is a BARE repo laid
-# out as `home-ops/.git` (no checkout of its own), and worktrunk reads that as
-# "bare repo at home-ops/.git" — so `{{ repo }}` resolves to `.git` and worktrees
-# land in ~/wt/.git/<branch>. Verified 2026-11-25 from both the bare root and a
-# linked worktree: remote_repo (the primary remote's name, independent of the
-# directory on disk) gives ~/wt/home-ops/<branch> from either; repo does not.
+# `{{ remote_repo }}`, not `{{ repo }}`: the one thing this template must not
+# depend on is how the clone happens to be configured on disk. `~/clone/home-ops`
+# is a NORMAL repo whose main checkout IS that directory — but its `.git/config`
+# has carried `core.bare = true` four separate times between 2026-11-20 and
+# 2026-12-02, and each time `git status` there dies with "this operation must be
+# run in a work tree" until the flag is cleared (`git config --unset core.bare`).
+# While it is set, worktrunk reads the repo as bare at `home-ops/.git`, so
+# `{{ repo }}` resolves to `.git` and worktrees land in ~/wt/.git/<branch>
+# (verified 2026-11-25 in exactly that state). With the flag cleared, `{{ repo }}`
+# and `{{ remote_repo }}` both resolve to `home-ops` (verified 2026-12-02, via
+# `wt list -v --config-set`). Only remote_repo — the primary remote's name,
+# independent of the directory and of that flag — answers ~/wt/home-ops/<branch>
+# in BOTH states, which is why it is the one used here.
 #
 # `~` expands to the home directory, so the path does not depend on which
 # worktree the command is invoked from. `| sanitize` turns `a/b` into `a-b`, so
