@@ -39,3 +39,14 @@ source file lives outside this repo's control.
   `~/.config/rpiv-*/config.json` — `dot_config/rpiv-ask-user-question/config.json`
   replaces the `ask_user_question` guidelines so a round larger than the tool's
   4-question cap stays legal, and `just doctor` asserts it still parses and carries it.
+- **Paseo is the other writer into `~/.agents/skills/`.** `@getpaseo/server` runs
+  `orchestrationSkills.autoUpdate()` on every daemon start, copying its six bundled
+  `paseo*` skills (each with a `.paseo-managed-files.json` manifest) into `~/.agents/skills/`,
+  `~/.claude/skills/`, `~/.gemini/config/skills/` and `~/.codex/skills/`. Deleting them is
+  not enough — they return on the next start. The selection is switched off in
+  `private_dot_paseo/private_config.json` (`agents.skills.selection` = empty custom list),
+  which is the persistent path the CLI and the daemon both read; `just doctor` asserts
+  it, because a daemon-side settings change that drops the key would silently turn the
+  sync back on. That config file has two writers (chezmoi `apply`, the daemon's own
+  `config set` / app settings), so after changing anything in Paseo's settings,
+  `chezmoi re-add ~/.paseo/config.json` or the next apply stops on that file.
