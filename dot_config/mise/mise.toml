@@ -11,7 +11,9 @@ python = "latest"
 # python = "{{ get_env(name='PYTHON_VERSION', default='3.11') }}"
 uv = "latest"
 go = "latest"
-rust = "latest"
+# rust: 不走 mise，由 ~/.cargo/bin 的 rustup 独立管理。
+# mise 的 rust 插件会导出 RUSTUP_TOOLCHAIN=<latest>，优先级高于 rust-toolchain.toml，
+# 会静默覆盖各仓库的 toolchain pin（2026-12-02 移除）。
 lua = "5.1"         # for AstroVvim
 ruby = "latest"
 ruff = "latest"

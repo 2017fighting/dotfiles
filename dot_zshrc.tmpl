@@ -8,6 +8,8 @@ if [[ -o interactive ]]; then
 fi
 
 # If you come from bash you might have to change your $PATH.
+# rustup (独立于 mise；2026-12-02 起 mise 不再管理 rust)
+export PATH="$HOME/.cargo/bin:$PATH"
 export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
 # Path to your Oh My Zsh installation.
