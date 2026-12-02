@@ -7,6 +7,14 @@ The tool's own prompt guidance (`~/.config/rpiv-ask-user-question/config.json`) 
 - One question per open decision: the options are the candidate answers, the recommended one first. A decision that is not multiple-choice still goes through the tool, with plausible starting answers as options and the free-text row carrying the rest.
 - `memory_context`, then `memory_search`, before the round: every question should be one they have not already answered.
 
+## Tool calls
+
+Independent `bash`, `read`, `grep` calls go in one parallel block; pi runs them concurrently, and a shell command stays a shell command — its quoting, `$` and pipes intact — instead of a string inside a script. The script's only jobs are the ones a plain call cannot do:
+
+- **MCP** — `tools.mcp__…` (see below).
+- **Chain** — one call's output feeds the next one's arguments, and only the last result is worth the context.
+- **Filter** — a result too big to read whole (a minified bundle, a 1 MiB `bash` output) gets reduced in the script, and only the digest comes back.
+
 ## MCP
 
 MCP tools reach you only through codemode: `tools.mcp__magpie_hub__<ns>__<tool>`, across three namespaces.
