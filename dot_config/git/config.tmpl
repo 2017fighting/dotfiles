@@ -49,9 +49,19 @@
     path = nvim
 
 [diff]
-    external = difft
+    # NOT diff.external: that makes every `git diff` emit difftastic's
+    # side-by-side format, which agents/scripts cannot parse, breaks
+    # `git diff > x.patch`, and makes `git diff | head` die with
+    # "fatal: external diff died". Use `git dt` for the structural view.
     algorithm = histogram
     colorMoved = default
+    tool = difft
+
+[difftool "difft"]
+    cmd = difft "$LOCAL" "$REMOTE"
+
+[difftool]
+    prompt = false
 
 [rebase]
     autoStash = true
@@ -99,6 +109,8 @@
     # Quick commands (use lazygit for everything else)
     st = status -sb
     lg = log --oneline --graph --decorate -10
+    # Structural (difftastic) diff for human eyes; plain `git diff` stays unified
+    dt = difftool --no-prompt
 
     # Amend without editor (useful for quick fixes)
     can = commit --amend --no-edit
