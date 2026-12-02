@@ -2,7 +2,7 @@
 
 ## Asking the user
 
-The tool's own prompt guidance (`~/.config/rpiv-ask-user-question/config.json`) already fixes option shape, the four-per-call cap, `(Recommended)` placement and continuation numbering — restate none of it here.
+The tool's own description already fixes option shape, the four-per-call cap, `(Recommended)` placement and continuation numbering — the tool description is the only place they live, so restate none of them here.
 
 - One question per open decision: the options are the candidate answers, the recommended one first. A decision that is not multiple-choice still goes through the tool, with plausible starting answers as options and the free-text row carrying the rest.
 - `memory_context`, then `memory_search`, before the round: every question should be one they have not already answered.
