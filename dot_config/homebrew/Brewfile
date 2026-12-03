@@ -54,8 +54,6 @@ brew "markdownlint-cli"
 brew "mas"
 # Polyglot runtime manager (asdf rust clone)
 brew "mise"
-# Interactive cheatsheet tool for the command-line
-brew "navi"
 # Incremental parsing library
 brew "tree-sitter"
 # Ambitious Vim-fork focused on extensibility and agility

@@ -76,9 +76,9 @@ the official `extra` repo. After verification, **only `fpp`** is genuinely AUR-o
 ### 1. `dot_config/pacman/Packages.pacman` (45 packages, all in `extra`)
 
 ```
-atuin bat bitwarden-cli bottom chezmoi cmake composer corepack difftastic direnv
+bat bitwarden-cli bottom chezmoi cmake composer corepack difftastic direnv
 docker eza fzf gdu github-cli git git-delta git-lfs go htop jq just lazygit libyaml
-markdownlint-cli mise navi neovim nginx prettier rclone ripgrep shellcheck shfmt
+markdownlint-cli mise neovim nginx prettier rclone ripgrep shellcheck shfmt
 sshpass starship tmux tree tree-sitter urlscan wget yazi yq zoxide android-tools
 ```
 

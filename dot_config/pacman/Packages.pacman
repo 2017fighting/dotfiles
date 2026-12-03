@@ -27,7 +27,6 @@ lazygit          # terminal UI for git
 libyaml          # YAML C library
 markdownlint-cli # Markdown linter
 mise             # polyglot runtime manager (asdf clone)
-navi             # interactive cheatsheet tool
 neovim           # Vim fork
 nginx            # HTTP(S) server / reverse proxy
 prettier         # code formatter (JS/CSS/JSON/YAML/MD)
