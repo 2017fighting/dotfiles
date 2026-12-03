@@ -3,27 +3,24 @@
 [tools]
 # global tool versions go here
 # you can set these with `mise use -g`
-node = 'lts'
-pnpm = "latest"
-bun = "latest"
-yarn = "latest"
-python = "latest"
+# node = 'lts'
+# pnpm = "latest"
+# bun = "latest"
+# yarn = "latest"
+# python = "latest"
 # python = "{{ get_env(name='PYTHON_VERSION', default='3.11') }}"
-uv = "latest"
-go = "latest"
+# uv = "latest"
+# go = "latest"
 # rust: 不走 mise，由 ~/.cargo/bin 的 rustup 独立管理。
 # mise 的 rust 插件会导出 RUSTUP_TOOLCHAIN=<latest>，优先级高于 rust-toolchain.toml，
 # 会静默覆盖各仓库的 toolchain pin（2026-12-02 移除）。
 lua = "5.1"         # for AstroVvim
 ruby = "latest"
-ruff = "latest"
-ty = "latest"
+# ruff = "latest"
+# ty = "latest"
 yamllint = "latest"
 yamlfmt = "latest"
-fd = "latest"
-rg = "latest"
-# php = "latest"
-java = "latest"
+# java = "latest"
 # claude = "latest"
 # "claude-powerline" = "latest"
 
@@ -41,7 +38,7 @@ java = "latest"
 # "github:multica-ai/multica" = "latest"
 "github:pouriyajamshidi/tcping" = "latest"
 "github:Tencent/BrowserSkill" = { version = "latest", version_prefix = "cli-v" }  # bsk CLI, not the chrome extension (ext-v*)
-"forgejo:gitea/tea[api_url=https://gitea.com/api/v1]" = "latest"
+# "forgejo:gitea/tea[api_url=https://gitea.com/api/v1]" = "latest"
 # uv
 # "uv:serena" = "latest"
 # npm
@@ -57,7 +54,7 @@ java = "latest"
 pi = "latest"
 age = "latest"
 "aqua:controlplaneio-fluxcd/flux-operator" = "0.61.0"
-kind = "0.32.0"
+# kind = "0.32.0"
 cloudflared = "latest"
 "aqua:docker/compose" = "5.6.1"
 worktrunk = { version = "latest", workflow = "release.yaml" }
