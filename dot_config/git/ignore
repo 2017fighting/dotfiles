@@ -519,14 +519,12 @@ Cargo.lock
 *.pdb
 
 ### venv ###
-# Virtualenv
-# http://iamzed.com/2009/05/07/a-primer-on-virtualenv/
-[Bb]in
-[Ii]nclude
-[Ll]ib
-[Ll]ib64
-[Ll]ocal
-[Ss]cripts
+# Virtualenv: ignore the environment directories themselves, not the bare
+# `bin/`, `include/`, `lib/`, `lib64/`, `local/` or `scripts/` names at any
+# depth. Those venv-template names shadow real project directories — a repo's
+# `scripts/` (or `lib/`, `bin/`) would vanish from `git add -A` silently.
+venv/
+.venv/
 pyvenv.cfg
 pip-selfcheck.json
 
