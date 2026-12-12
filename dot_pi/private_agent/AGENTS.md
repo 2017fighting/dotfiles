@@ -38,7 +38,9 @@ Those vendored files are upstream archives: `.chezmoiexternals/skills.yaml` re-d
 - **mise** (`~/.config/mise/mise.toml`) owns global tools: add one with `mise use -g`, never a brew or npm global install.
 - **chezmoi** (`~/.local/share/chezmoi`) owns dotfiles and is their source of truth: edit it, then `just -f ~/.config/just/justfile apply`. Bare `just` finds no justfile outside that directory; `apply`, `diff`, `re-add`, `skills` and `doctor` are the recipes.
 - The network is proxied and always reachable, so a failed fetch is a real failure — retry once, then report it.
-- **Confounded probes invent bugs.** Before reporting a provider or platform as broken, pin the measurement's inputs and read them back (which client, which source address, which version): on 2026-11-29 an unpinned dual-stack probe blamed a Cloudflare PoP that was working, twice. Pin first, then conclude.
+- **Pin before you judge.** Two branches. (1) Before reporting a provider or platform as broken, pin the probe's inputs and read them back — which client, which source address, which version: on 2026-11-29 an unpinned dual-stack probe blamed a Cloudflare PoP that was working, twice. (2) Before writing a value that names an identity (a user id, a token, a host) into config, compare it to its source by exact equality on the full values — print length and a short hash, since a redacted prefix applied to a NON-secret is how `U0…` came to equal `U0CR…` and pi-slack-signal's `SLACK_USER_ID` shipped as the bot's own id (2026-12-12). The authoritative check is the call that will consume the value; a failing one is read with its own error code, not as evidence about the platform.
+
+- **Read a script's values with a parser, and run it only when you mean to run it.** Sourcing a file to get its `export`s executes it — `. ./run.sh` started a relay on 2026-12-12. Extract instead (`sed -n 's/^export KEY=//p' file`, or a `while read` loop), then verify each value against its consumer as above.
 
 ## Concurrent sessions
 
