@@ -1,0 +1,47 @@
+#!/bin/sh
+# The age config must be SELF-CONSISTENT: what is encrypted with the configured recipient, the
+# configured identity must be able to read back. Found the hard way on 2026-12-12 — the
+# template's `recipient` was still the classic age1… address from `feat: init` (2026-03-23)
+# while `key.txt` had been replaced with a post-quantum key on 2026-12-04. Every file
+# encrypted after that date was unreadable by chezmoi itself ("no identity matched any of the
+# recipients"); the 20 encrypted before it still decrypted, so nothing looked wrong until the
+# next `add --encrypt`.
+#
+# identity hash: {{ include "/home/zhao/.config/chezmoi/key.txt" | sha256sum }}
+# ^ the line that makes the check RE-RUN: chezmoi re-renders this template on every apply, and
+# a changed key.txt changes the script's content, which is what run_onchange watches.
+#
+# NO NESTED CHEZMOI. This runs INSIDE `chezmoi apply`, which holds the persistent state lock;
+# a `chezmoi add`/`cat` from here times out on it (measured 2026-12-12). So the round trip is
+# done with `age` itself, on the same two values chezmoi would use — the recipient from the
+# rendered config and the identity it names — which is the encryption path chezmoi wraps.
+#
+# Error philosophy: LOUD. An apply whose encryption config cannot decrypt its own output is
+# not an apply — exit 1 and let the human read the one line that says which side is wrong.
+set -eu
+
+config="{{ .chezmoi.homeDir }}/.config/chezmoi/chezmoi.yaml"
+identity="{{ .chezmoi.homeDir }}/.config/chezmoi/key.txt"
+rt="$(mktemp -t chezmoi-age-rt.XXXXXX)"
+trap 'rm -f "$rt" "$rt.age"' EXIT INT TERM
+
+[ -r "$identity" ] || { echo "[age] FAIL: identity $identity is missing" >&2; exit 1; }
+recipient="$(sed -n '/^age:/,/^[^ ]/s/^  recipient: *"\(.*\)" *$/\1/p' "$config" | head -n 1)"
+[ -n "$recipient" ] || { echo "[age] FAIL: no age.recipient in $config" >&2; exit 1; }
+
+printf 'recipient round-trip %s\n' "$(date -u +%FT%TZ)" > "$rt"
+# The post-quantum advisory goes to stderr, which is discarded here: the outcome is the exit code.
+if ! age -r "$recipient" -o "$rt.age" "$rt" 2>/dev/null; then
+  echo "[age] FAIL: cannot encrypt to the configured recipient ($recipient)." >&2
+  echo "[age]   is it a valid age public key? fix .chezmoi.yaml.tmpl, then chezmoi init." >&2
+  exit 1
+fi
+if ! age -d -i "$identity" -o "$rt.out" "$rt.age" 2>/dev/null; then
+  echo "[age] FAIL: the configured identity cannot decrypt what the configured recipient wrote." >&2
+  echo "[age]   recipient in $config does not match the public key of $identity." >&2
+  echo "[age]   fix .chezmoi.yaml.tmpl: recipient = \$(age-keygen -y < $identity), then chezmoi init." >&2
+  exit 1
+fi
+rm -f "$rt.out"
+echo "[age] recipient round-trip OK — the configured recipient writes what the identity reads"
+exit 0
