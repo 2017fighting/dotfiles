@@ -16,16 +16,6 @@
   "packages": [
     "npm:pi-git-status-bar",
     {
-      "source": "git:github.com/2017fighting/pi-notify",
-      "extensions": [
-        "+index.ts"
-      ],
-      "skills": [
-        "-skills/configure-notify/SKILL.md",
-        "-skills/notify/SKILL.md"
-      ]
-    },
-    {
       "source": "npm:pi-subagents",
       "prompts": [
         "-prompts/council.md",
@@ -41,7 +31,8 @@
       ]
     },
     "npm:@x-magpie/pi",
-    "git:github.com/2017fighting/pi-slack-signal"
+    "git:github.com/2017fighting/pi-slack-signal",
+    "npm:@juicesharp/rpiv-ask-user-question"
   ],
   "transport": "auto",
   "fullscreenExitOutput": "resume-hint",
