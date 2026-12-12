@@ -41,7 +41,7 @@
       ]
     },
     "npm:@x-magpie/pi",
-    "git:github.com/2017fighting/pi-switch"
+    "git:github.com/2017fighting/pi-slack-signal"
   ],
   "transport": "auto",
   "fullscreenExitOutput": "resume-hint",
