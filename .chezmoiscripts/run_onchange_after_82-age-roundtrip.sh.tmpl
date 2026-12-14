@@ -7,7 +7,10 @@
 # recipients"); the 20 encrypted before it still decrypted, so nothing looked wrong until the
 # next `add --encrypt`.
 #
-# identity hash: {{ include "/home/zhao/.config/chezmoi/key.txt" | sha256sum }}
+#
+# {{ $keyFile := print .chezmoi.homeDir "/.config/chezmoi/key.txt" }}
+# identity hash: {{ include $keyFile | sha256sum }}
+#
 # ^ the line that makes the check RE-RUN: chezmoi re-renders this template on every apply, and
 # a changed key.txt changes the script's content, which is what run_onchange watches.
 #
