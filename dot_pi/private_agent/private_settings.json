@@ -32,7 +32,8 @@
     },
     "npm:@x-magpie/pi",
     "git:github.com/2017fighting/pi-slack-signal",
-    "npm:@juicesharp/rpiv-ask-user-question"
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:pi-pretty-task"
   ],
   "transport": "auto",
   "fullscreenExitOutput": "resume-hint",

@@ -1,0 +1,7 @@
+{
+  "settings": {
+    "adoptForeground": "on",
+    "foregroundTimeoutSeconds": 120,
+    "notify": "on"
+  }
+}
