@@ -67,3 +67,11 @@
   stripComponents: 3
   include:
     - "impeccable-main/.pi/skills/impeccable/**"
+
+# 2017fighting/mitmproxy-tool — private repo, so the GitHub archive URL 404s
+# without auth; use an SSH git clone instead. Whole repo lands in the wrapper,
+# and pi discovers the nested skills/mitm-inspect/SKILL.md recursively.
+.agents/skills/mitmproxy-tool:
+  type: git-repo
+  url: git@github.com:2017fighting/mitmproxy-tool.git
+  refreshPeriod: 168h
