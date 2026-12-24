@@ -25,9 +25,11 @@ MCP tools reach you only through codemode: `tools.mcp__magpie_hub__<ns>__<tool>`
 
 ## Skills
 
-`~/.agents/skills/` holds the vendored skill sets, one wrapper directory per upstream repo (mattpocock engineering and productivity, paseo, GoogleChrome web guidance, and others), and `~/.pi/agent/skills/` the two shipped with this harness (`impeccable`, `browser-skill`). When it is unclear which one fits, read `~/.agents/skills/mattpocock-engineering/ask-matt/SKILL.md` — it maps situations to skills (grill → spec → tickets → implement, closed by retro). Read a skill's `SKILL.md` before acting on it or describing what it does.
+The global skill set ships in the single Pi package `pi-mono` (`git:github.com/2017fighting/pi-mono`); Pi discovers the 77 skills from the installed package tree, not from `~/.agents/skills/` or `~/.pi/agent/skills/`. When it is unclear which skill fits, read the installed package's `skills/mattpocock-engineering/ask-matt/SKILL.md` — it maps situations to skills (grill → spec → tickets → implement, closed by retro). Read a skill's `SKILL.md` before acting on it or describing what it does.
 
-Those vendored files are upstream archives: `.chezmoiexternals/skills.yaml` re-downloads each repo (`refreshPeriod: 168h`, forced by `just skills`) and overwrites what is on disk, so a local deviation never edits a `SKILL.md`. Harness-level rules live here instead — and editing this file means editing its source, `~/.local/share/chezmoi/dot_pi/private_agent/AGENTS.md`, then `chezmoi apply ~/.pi/agent/AGENTS.md`; an edit to the live copy is reverted by the next apply.
+Those skill files are vendored snapshots owned by pi-mono's source lock (`vendor.lock.json`, refreshed with `npm run sync`), so a local deviation never edits a `SKILL.md`; add or change skills in the pi-mono repository instead. Harness-level rules live here — and editing this file means editing its source, `~/.local/share/chezmoi/dot_pi/private_agent/AGENTS.md`, then `chezmoi apply ~/.pi/agent/AGENTS.md`; an edit to the live copy is reverted by the next apply.
+
+chezmoi no longer owns `.agents/skills`; `skills` was removed from the `just` recipes (installed machines keep `apply`, `diff`, `re-add`, and `doctor`).
 
 ## Searching
 
@@ -36,7 +38,7 @@ Those vendored files are upstream archives: `.chezmoiexternals/skills.yaml` re-d
 ## Environment
 
 - **mise** (`~/.config/mise/mise.toml`) owns global tools: add one with `mise use -g`, never a brew or npm global install.
-- **chezmoi** (`~/.local/share/chezmoi`) owns dotfiles and is their source of truth: edit it, then `just -f ~/.config/just/justfile apply`. Bare `just` finds no justfile outside that directory; `apply`, `diff`, `re-add`, `skills` and `doctor` are the recipes.
+- **chezmoi** (`~/.local/share/chezmoi`) owns dotfiles and is their source of truth: edit it, then `just -f ~/.config/just/justfile apply`. Bare `just` finds no justfile outside that directory; `apply`, `diff`, `re-add`, and `doctor` are the recipes.
 - The network is proxied and always reachable, so a failed fetch is a real failure — retry once, then report it.
 - **Pin before you judge.** Two branches. (1) Before reporting a provider or platform as broken, pin the probe's inputs and read them back — which client, which source address, which version: on 2026-11-29 an unpinned dual-stack probe blamed a Cloudflare PoP that was working, twice. (2) Before writing a value that names an identity (a user id, a token, a host) into config, compare it to its source by exact equality on the full values — print length and a short hash, since a redacted prefix applied to a NON-secret is how `U0…` came to equal `U0CR…` and pi-slack-signal's `SLACK_USER_ID` shipped as the bot's own id (2026-12-12). The authoritative check is the call that will consume the value; a failing one is read with its own error code, not as evidence about the platform.
 

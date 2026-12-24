@@ -77,23 +77,14 @@ _Avoid_: OSC 52 (alone — ambiguous between the app's sequence and tmux's own)
 required for tmux's own copy-mode `y`, which tmux emits correctly by itself.
 _Avoid_: passthrough (unqualified — could mean the `allow-passthrough` option)
 
-## wrapper external (`~/.agents/skills/<source>`)
+## package-owned skills (`pi-mono`)
 
-An `archive`-type external in `.chezmoiexternals/skills.yaml` whose target is one
-directory per upstream skill repository, holding that repository's skills with the
-upstream group stripped off (`~/.agents/skills/mattpocock-engineering/tdd`). Exists
-because nested externals abort apply and because `type: git-repo` cannot select
-subpaths at all; pi's recursive discovery is what makes the extra directory free.
-_Avoid_: skills external, skill repo (names the source, not the deployed shape)
-
-## managed skill set
-
-The global skills chezmoi deploys for pi: everything the wrapper externals under
-`~/.agents/skills/` contain, plus installer-owned `browser-skill` and `impeccable` in
-`~/.pi/agent/skills/`. Anything outside it — a flat `~/.agents/skills/<name>` written
-by a skill manager — is a leftover to delete, not a skill to keep. Asserted by
-`just doctor`.
-_Avoid_: installed skills, cheatsheet (the shell is a different subsystem), skill list
+The global skill set now ships inside the single Pi package
+`github.com/2017fighting/pi-mono`; Pi discovers it from the installed package
+tree rather than from `~/.agents/skills/` or `~/.pi/agent/skills/`. chezmoi no
+longer owns, deploys, or refreshes skills — edits belong in pi-mono's `skills/`,
+with `npm run sync` for upstream updates.
+_Avoid_: managed skill set, wrapper external, installed skills
 
 ## tool guidance (`~/.config/rpiv-*/config.json`)
 
@@ -103,8 +94,7 @@ third-party `SKILL.md` would otherwise drown out belongs — `ask_user_question`
 guidelines carry "a grilling round larger than 4 questions continues in consecutive
 calls", which is what keeps the tool and the skill from contradicting each other. The
 file is silent when wrong: a malformed value drops to the built-in default, so
-`just doctor` re-asserts the rule. Never a `SKILL.md` edit — those files are externals
-chezmoi hash-tracks, and an edit trips `has changed since chezmoi last wrote it?` on
-every later apply.
+`just doctor` re-asserts the rule. Never edit a vendored `SKILL.md` in the pi-mono
+package; skill changes go through that repository and its source lock.
 _Avoid_: skill patch (implies editing upstream content), plugin config (nothing to do
 with the paseo plugin system)

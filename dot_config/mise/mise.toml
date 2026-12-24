@@ -47,9 +47,8 @@ yamlfmt = "latest"
 # "npm:@getpaseo/cli" = "latest"
 # "npm:@colbymchenry/codegraph" = "latest"
 # "npm:chrome-devtools-mcp" = "latest"
-# "npm:skills" = "latest"   # removed: global skills are chezmoi-owned now
-# (.chezmoiexternals/skills.yaml). `skills update -g` rewrites ~/.agents/skills and
-# would fight the managed tree — see docs/adr/0001-chezmoi-owns-global-skills.md.
+# "npm:skills" = "latest"   # removed: global skills are owned by the pi-mono Pi package
+# (github.com/2017fighting/pi-mono); no CLI-managed skill tree lives here.
 # "npm:rea-agents" = "latest"
 pi = "latest"
 age = "latest"

@@ -1,5 +1,10 @@
 # chezmoi owns the global agent skill set
 
+> **Status: Superseded (2026-12-24)** — global skills moved to the unified Pi
+> package `github.com/2017fighting/pi-mono`. `.chezmoiexternals/skills.yaml`,
+> `.chezmoiscripts/run_onchange_after_73-browser-skill.sh`, the `just skills`
+> recipe, and the doctor skill checks were removed. See ADR 0001 in pi-mono.
+
 Global skills used to be installed per machine by hand (`skills add -g`), documented
 as a boundary chezmoi must not cross. They are now chezmoi-owned: one `archive`
 external per upstream source in `.chezmoiexternals/skills.yaml`, each landing in its

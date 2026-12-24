@@ -14,26 +14,7 @@
   "defaultModel": "group/default",
   "tuiMode": "fullscreen",
   "packages": [
-    "npm:pi-git-status-bar",
-    {
-      "source": "npm:pi-subagents",
-      "prompts": [
-        "-prompts/council.md",
-        "-prompts/parallel-cleanup.md",
-        "-prompts/gather-context-and-clarify.md",
-        "-prompts/parallel-research.md",
-        "-prompts/parallel-review.md",
-        "-prompts/review-loop.md"
-      ],
-      "skills": [
-        "-skills/council-mode/SKILL.md",
-        "-skills/pi-subagents/SKILL.md"
-      ]
-    },
-    "npm:@x-magpie/pi",
-    "git:github.com/2017fighting/pi-slack-signal",
-    "npm:@juicesharp/rpiv-ask-user-question",
-    "npm:pi-pretty-task"
+    "git:github.com/2017fighting/pi-mono"
   ],
   "transport": "auto",
   "fullscreenExitOutput": "resume-hint",
