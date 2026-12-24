@@ -75,3 +75,15 @@
   type: git-repo
   url: git@github.com:2017fighting/mitmproxy-tool.git
   refreshPeriod: 168h
+
+# 2017fighting/pi-pstack-skills — pstack workflow skills adapted for pi (Cursor
+# Task -> pi subagent, Cursor-only skills dropped). Only skills/ is wanted; docs
+# and README stay out. Flat layout inside the wrapper, one skills/<name>/SKILL.md
+# per skill, discovered recursively by pi.
+.agents/skills/pi-pstack:
+  type: archive
+  url: https://github.com/2017fighting/pi-pstack-skills/archive/refs/heads/main.tar.gz
+  refreshPeriod: 168h
+  stripComponents: 2
+  include:
+    - "pi-pstack-skills-main/skills/**"
